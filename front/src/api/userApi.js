@@ -5,8 +5,8 @@ const api = axios.create({
     baseURL: API_URL,
 });
 
-export const getUsers = (page = 1, limit = 10, search = '') => {
-    return api.get(`/users?page=${page}&limit=${limit}&search=${search}`);
+export const getUsers = (page = 1, limit = 10, search = '', gender = 'All', status = 'All') => {
+    return api.get(`/users?page=${page}&limit=${limit}&search=${search}&gender=${gender}&status=${status}`);
 };
 
 export const getUser = (id) => {

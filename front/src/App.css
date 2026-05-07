@@ -611,3 +611,96 @@
   gap: 15px;
   margin-top: 1rem;
 }
+/* Filter Dropdowns */
+.filter-dropdowns {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 140px;
+}
+
+.filter-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+
+/* Mobile Responsiveness Improvements */
+@media (max-width: 600px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .search-form {
+    max-width: 100%;
+  }
+
+  .filter-dropdowns {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .action-buttons {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .action-buttons > * {
+    flex: 1;
+  }
+
+  .btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .shadow-card {
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .details-info {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .user-table th, .user-table td {
+    padding: 0.8rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+}
+

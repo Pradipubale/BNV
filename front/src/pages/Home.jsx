@@ -9,17 +9,25 @@ const Home = () => {
     const [page, setPage] = useState(1);
     const [pages, setPages] = useState(1);
     const [search, setSearch] = useState('');
+    const [gender, setGender] = useState('All');
+    const [status, setStatus] = useState('All');
     const navigate = useNavigate();
+
+    const getProfileSrc = (profile) => {
+        if (!profile) return null;
+        if (profile.startsWith('http')) return profile;
+        return `${API_URL.replace('/api', '')}${profile}`;
+    };
 
     const fetchUsers = useCallback(async () => {
         try {
-            const { data } = await getUsers(page, 10, search);
+            const { data } = await getUsers(page, 10, search, gender, status);
             setUsers(data.users);
             setPages(data.pages);
         } catch (error) {
             toast.error('Failed to load users');
         }
-    }, [page, search]);
+    }, [page, search, gender, status]);
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
@@ -27,7 +35,7 @@ const Home = () => {
         }, 400); // 400ms delay for auto search
 
         return () => clearTimeout(delayDebounceFn);
-    }, [page, search, fetchUsers]);
+    }, [page, search, gender, status, fetchUsers]);
 
     const handleSearchChange = (e) => {
         setSearch(e.target.value);
@@ -64,13 +72,27 @@ const Home = () => {
                 <form className="search-form" onSubmit={(e) => e.preventDefault()}>
                     <input
                         type="text"
-                        placeholder="Search by text..."
+                        placeholder="Search by Name, Email, Mobile or ID..."
                         value={search}
                         onChange={handleSearchChange}
                         className="search-input"
                     />
                     <button type="button" className="btn btn-maroon btn-search">Search</button>
                 </form>
+
+                <div className="filter-dropdowns">
+                    <select className="filter-select" value={gender} onChange={(e) => { setGender(e.target.value); setPage(1); }}>
+                        <option value="All">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <select className="filter-select" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+                        <option value="All">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="InActive">InActive</option>
+                    </select>
+                </div>
+
                 <div className="action-buttons">
                     <Link to="/add" className="btn btn-maroon btn-add">+ Add User</Link>
                     <button onClick={exportUsers} className="btn btn-maroon btn-export">Export To Csv</button>
@@ -84,6 +106,7 @@ const Home = () => {
                             <th>ID</th>
                             <th>FullName</th>
                             <th>Email</th>
+                            <th>Mobile</th>
                             <th>Gender</th>
                             <th>Status</th>
                             <th>Profile</th>
@@ -96,6 +119,7 @@ const Home = () => {
                                 <td>{index + 1}</td>
                                 <td>{user.firstName} {user.lastName}</td>
                                 <td>{user.email}</td>
+                                <td>{user.mobile}</td>
                                 <td>{user.gender === 'Male' ? 'M' : 'F'}</td>
                                 <td>
                                     <div className={`status-badge ${user.status.toLowerCase()}`}>
@@ -104,7 +128,7 @@ const Home = () => {
                                 </td>
                                 <td>
                                     {user.profile ? (
-                                        <img src={`${API_URL.replace('/api', '')}${user.profile}`} alt="profile" className="profile-img" />
+                                        <img src={getProfileSrc(user.profile)} alt="profile" className="profile-img" />
                                     ) : (
                                         <div className="profile-placeholder">P</div>
                                     )}
@@ -124,7 +148,7 @@ const Home = () => {
                             </tr>
                         )) : (
                             <tr>
-                                <td colSpan="7" className="text-center">No Users Found</td>
+                                <td colSpan="8" className="text-center">No Users Found</td>
                             </tr>
                         )}
                     </tbody>

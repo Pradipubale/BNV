@@ -8,6 +8,12 @@ const UserDetails = () => {
     const [user, setUser] = useState(null);
     const { id } = useParams();
 
+    const getProfileSrc = (profile) => {
+        if (!profile) return null;
+        if (profile.startsWith('http')) return profile;
+        return `${API_URL.replace('/api', '')}${profile}`;
+    };
+
     useEffect(() => {
         const fetchDetails = async () => {
             try {
@@ -31,7 +37,7 @@ const UserDetails = () => {
                 </div>
                 <div className="details-body text-center">
                     {user.profile ? (
-                        <img src={`${API_URL.replace('/api', '')}${user.profile}`} alt="Profile" className="details-avatar" />
+                        <img src={getProfileSrc(user.profile)} alt="Profile" className="details-avatar" />
                     ) : (
                         <div className="details-avatar-placeholder">👤</div>
                     )}

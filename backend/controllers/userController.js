@@ -25,14 +25,34 @@ const getUsers = async (req, res) => {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 10;
         const search = req.query.search || '';
+        const gender = req.query.gender || 'All';
+        const status = req.query.status || 'All';
 
-        const query = search ? {
-            $or: [
+        let query = {};
+
+        if (search) {
+            const mongoose = require('mongoose');
+            const isObjectId = mongoose.Types.ObjectId.isValid(search);
+
+            query.$or = [
                 { firstName: { $regex: search, $options: 'i' } },
                 { lastName: { $regex: search, $options: 'i' } },
-                { email: { $regex: search, $options: 'i' } }
-            ]
-        } : {};
+                { email: { $regex: search, $options: 'i' } },
+                { mobile: { $regex: search, $options: 'i' } }
+            ];
+
+            if (isObjectId) {
+                query.$or.push({ _id: search });
+            }
+        }
+
+        if (gender !== 'All') {
+            query.gender = gender;
+        }
+
+        if (status !== 'All') {
+            query.status = status;
+        }
 
         const count = await User.countDocuments(query);
         const users = await User.find(query)
